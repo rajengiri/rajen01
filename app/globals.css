@@ -153,7 +153,6 @@
 .portrait-card:hover { transform: rotate(0) translateY(-8px); box-shadow: 0 34px 80px rgb(7 26 43 / 20%); }
 .professional-photo { transition: transform .7s cubic-bezier(.2,.75,.25,1); }
 .portrait-card:hover .professional-photo { transform: scale(1.045); }
-.result-card-top { animation: card-float 4.4s ease-in-out infinite; }
 .result-card-bottom { animation: card-float 5.2s ease-in-out -1.3s infinite reverse; }
 .scroll-cue { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.35rem; color: var(--blue); font-size: .75rem; font-weight: 800; letter-spacing: .04em; }
 .scroll-cue svg { animation: cue-bounce 1.5s ease-in-out infinite; }
@@ -315,7 +314,6 @@ img, svg { max-width: 100%; }
 .result-card div { display: flex; flex-direction: column; }
 .result-card small { color: var(--muted); font-size: .64rem; text-transform: uppercase; letter-spacing: .08em; }
 .result-card strong { font-size: .78rem; }
-.result-card-top { top: 75px; left: -48px; }
 .result-card-bottom { right: -25px; bottom: 65px; }
 .outcome-strip { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); background: white; border-radius: 20px 20px 0 0; box-shadow: 0 -6px 40px rgb(7 26 43 / 7%); }
 .outcome-strip article { display: flex; gap: 1rem; padding: 2rem; border-right: 1px solid var(--line); }
@@ -589,7 +587,6 @@ img, svg { max-width: 100%; }
   .desktop-nav a { font-size: .74rem; }
   .nav-cta { font-size: .72rem; }
   .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 3rem; }
-  .result-card-top { left: -25px; }
   .result-card-bottom { right: -10px; }
   .service-grid { grid-template-columns: repeat(2,1fr); }
   .benefit-grid { grid-template-columns: repeat(2,1fr); }
@@ -646,7 +643,6 @@ img, svg { max-width: 100%; }
   .portrait-card { width: calc(100% - 16px); }
   .portrait-placeholder { height: 340px; }
   .result-card { min-width: 175px; padding: .65rem; }
-  .result-card-top { left: -5px; top: 45px; }
   .result-card-bottom { right: -4px; bottom: 18px; }
   .result-card strong { font-size: .68rem; }
   .outcome-strip article { padding: 1.35rem; }

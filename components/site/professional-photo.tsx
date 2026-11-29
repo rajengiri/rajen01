@@ -16,7 +16,7 @@ export function ProfessionalPhoto({ priority = false, variant = "office" }: { pr
       alt="Rajendra Giri in a professional office"
       fill
       priority={priority}
-      quality={88}
+      quality={90}
       sizes={sizes}
     />
   );

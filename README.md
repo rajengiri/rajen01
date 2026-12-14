@@ -18,7 +18,11 @@ The three starter articles in `lib/blog-data.ts` are explicitly labeled demo con
 
 ### Contact form delivery
 
-The contact UI includes client validation, loading, success, and error states. The `/api/contact` endpoint repeats validation server-side, includes a honeypot field, and forwards valid submissions to the server-only `CONTACT_FORM_WEBHOOK_URL` environment variable. When it is not configured, the visitor receives a clear fallback message and no message is silently discarded. Never expose an email-provider secret in frontend code.
+The visible contact form uses FormSubmit and delivers enquiries to `rajen.digitalmkt@gmail.com`. It includes client validation, loading, success, and error states. The separate `/api/contact` route is available for a future server-side webhook flow and requires a `CONTACT_FORM_WEBHOOK_URL` runtime secret if it is used.
+
+### Cloudflare Workers deployment
+
+This repository now includes an explicit `wrangler.jsonc` and safe Cloudflare scripts. See [CLOUDFLARE_DEPLOYMENT.md](./CLOUDFLARE_DEPLOYMENT.md) for GitHub integration troubleshooting, recommended Workers Builds settings, and the Wrangler CLI alternative. Preparing and validating the project does not deploy it.
 
 ## Run locally
 

@@ -1,13 +1,21 @@
+const defaultWebsiteUrl = "https://digitalrajen.com";
+const websiteUrl = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || defaultWebsiteUrl).replace(/\/+$/, "");
+
+export function isConfiguredValue(value: string) {
+  const trimmed = value.trim();
+  return Boolean(trimmed) && !(trimmed.startsWith("[") && trimmed.endsWith("]"));
+}
+
 export const siteConfig = {
   brandName: "Digital Rajen",
   logoPath: "/digital-rajen-growth-logo.png",
-  personName: "[Your Name]",
+  personName: "Rajen",
   professionalTitle: "AI Marketing Expert",
   description:
     "Helping small and medium businesses generate more leads, attract more customers, and grow with AI-powered digital marketing.",
   email: "rajen.digitalmkt@gmail.com",
   phone: "[YOUR PHONE]",
-  websiteUrl: "https://digital-rajen-growth-studio.karlieroberts.chatgpt.site",
+  websiteUrl,
   consultationUrl: "/contact#contact-form",
   externalConsultationUrl: "[YOUR CONSULTATION BOOKING URL]",
   social: {

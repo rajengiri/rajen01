@@ -1,5 +1,5 @@
 {
-  "name": "site-creator-vinext-starter",
+  "name": "digital-rajen-portfolio",
   "version": "0.1.0",
   "private": true,
   "engines": {
@@ -10,6 +10,11 @@
     "dev": "node scripts/run-framework.mjs dev",
     "build": "next build",
     "start": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --local --persist-to .wrangler/state --ip 127.0.0.1 --inspector-port 0",
+    "check": "tsc --noEmit",
+    "cloudflare:preview": "npm run build && wrangler dev --config dist/server/wrangler.json --local",
+    "cloudflare:deploy:built": "wrangler deploy --config dist/server/wrangler.json",
+    "cloudflare:deploy": "npm run build && npm run cloudflare:deploy:built",
+    "cloudflare:dry-run": "npm run build && wrangler deploy --config dist/server/wrangler.json --dry-run",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate"
   },

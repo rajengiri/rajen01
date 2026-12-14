@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
+import { RouteLink } from "./route-link";
 
 export function BrandImage({ className = "logo-image", priority = false, sizes = "164px" }: { className?: string; priority?: boolean; sizes?: string }) {
   return (
@@ -18,8 +18,8 @@ export function BrandImage({ className = "logo-image", priority = false, sizes =
 
 export function Logo({ inverted = false }: { inverted?: boolean }) {
   return (
-    <Link href="/" className={`logo ${inverted ? "logo-inverted" : ""}`} aria-label="Digital Rajen home">
+    <RouteLink href="/" className={`logo ${inverted ? "logo-inverted" : ""}`} aria-label="Digital Rajen home">
       <BrandImage priority sizes="(max-width: 560px) 132px, 164px" />
-    </Link>
+    </RouteLink>
   );
 }

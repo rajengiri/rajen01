@@ -52,7 +52,15 @@ async function readContactJson(request: Request): Promise<unknown> {
 }
 
 export async function POST(request: Request) {
-  if (request.headers.get("origin") !== new URL(request.url).origin ||
+  // Next can construct request.url with its internal bind address. Compare
+  // the browser origin with the host it actually requested instead.
+  const url = new URL(request.url);
+  const host = request.headers.get("host") ?? url.host;
+  const forwardedProtocol = request.headers.get("x-forwarded-proto");
+  const protocol = forwardedProtocol === "https" || forwardedProtocol === "http"
+    ? forwardedProtocol + ":"
+    : url.protocol;
+  if (request.headers.get("origin") !== `${protocol}//${host}` ||
       request.headers.get("content-type")?.split(";")[0].trim() !== "application/json") {
     return NextResponse.json({ message: "Invalid request." }, { status: 403 });
   }

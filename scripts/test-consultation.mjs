@@ -55,12 +55,21 @@ test("accepts only durable writes, validates fields and origin, and respects lim
   const response = await POST(request(enquiry));
   assert.equal(response.status, 202);
   assert.equal((await response.json()).reference, enquiry.requestId);
+  const proxied = new Request("http://localhost:3000/api/contact", {
+    method: "POST",
+    headers: {
+      Host: "www.digitalrajen.com", "X-Forwarded-Proto": "https",
+      Origin: "https://www.digitalrajen.com", "Content-Type": "application/json",
+    },
+    body: JSON.stringify(enquiry),
+  });
+  assert.equal((await POST(proxied)).status, 202);
   assert.equal((await POST(request({ ...enquiry, email: "invalid" }))).status, 400);
   assert.equal((await POST(request({ ...enquiry, website: "javascript:alert(1)" }))).status, 400);
   assert.equal((await POST(request({ ...enquiry, companyFax: "spam" }))).status, 400);
   assert.equal((await POST(request({ ...enquiry, message: "x".repeat(25_000) }))).status, 400);
   assert.equal((await POST(request(enquiry, "https://example.net"))).status, 403);
-  assert.equal(writes, 1);
+  assert.equal(writes, 2);
   state = "limited";
   assert.equal((await POST(request(enquiry))).status, 429);
   state = "conflict";

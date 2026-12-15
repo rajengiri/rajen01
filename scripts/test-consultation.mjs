@@ -158,7 +158,11 @@ test("retains entries and reuses the request ID across a failed attempt, then sh
   });
   const render = () => { stateIndex = 0; refIndex = 0; return ContactForm(); };
   const event = { preventDefault() {} };
-  await render().props.onSubmit(event);
+  const form = render();
+  assert.equal(form.props.action, "/api/contact");
+  assert.equal(form.props.method, "POST");
+  assert.equal(form.props.target, undefined);
+  await form.props.onSubmit(event);
   assert.equal(state[1].type, "error");
   assert.equal(state[0], details);
   await render().props.onSubmit(event);

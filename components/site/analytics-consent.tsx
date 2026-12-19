@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
+import { usePathname } from "next/navigation";
 
 const consentKey = "digitalrajen-analytics-consent";
 const measurementId = "G-KGX591SSQD";
@@ -12,6 +13,8 @@ export function AnalyticsConsent() {
   const [choice, setChoice] = useState<Choice>(null);
   const [ready, setReady] = useState(false);
   const tagLoaded = useRef(false);
+  const previousPath = useRef<string | null>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -34,6 +37,31 @@ export function AnalyticsConsent() {
       window.removeEventListener("digitalrajen:analytics-settings", openSettings);
     };
   }, []);
+
+  useEffect(() => {
+    if (!ready || choice !== "accepted") {
+      previousPath.current = null;
+      return;
+    }
+    if (previousPath.current === null) {
+      previousPath.current = pathname;
+      return; // The container sends the initial page view.
+    }
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+
+    const analyticsWindow = window as Window & { dataLayer?: unknown[][]; gtag?: (...args: unknown[]) => void };
+    function queueTag(...args: unknown[]) {
+      analyticsWindow.dataLayer ??= [];
+      analyticsWindow.dataLayer.push(args);
+    }
+    (analyticsWindow.gtag ?? queueTag)("event", "page_view", {
+      send_to: measurementId,
+      page_location: window.location.href,
+      page_path: window.location.pathname,
+      page_title: document.title,
+    });
+  }, [choice, pathname, ready]);
 
   function choose(value: Exclude<Choice, null>) {
     try {

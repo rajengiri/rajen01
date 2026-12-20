@@ -1,3 +1,5 @@
+import { digitalMarketingNepalPost } from "./digital-marketing-nepal";
+
 export type BlogPost = {
   slug: string;
   title: string;
@@ -6,11 +8,17 @@ export type BlogPost = {
   date: string;
   displayDate: string;
   readingTime: string;
+  author?: string;
   featured?: boolean;
-  content: { heading?: string; paragraphs?: string[]; bullets?: string[] }[];
+  seoTitle?: string;
+  seoDescription?: string;
+  canonicalUrl?: string;
+  ctaUrl?: string;
+  content: { heading?: string; level?: 2 | 3; paragraphs?: string[]; bullets?: string[] }[];
 };
 
 export const blogPosts: BlogPost[] = [
+  digitalMarketingNepalPost,
   {
     slug: "practical-ai-marketing-plan-small-business",
     title: "How to Build a Practical AI Marketing Plan for a Small Business",

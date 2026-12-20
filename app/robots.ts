@@ -1,4 +1,4 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/lib/site-config";
+const publicOrigin = "https://www.digitalrajen.com";
 
-export default function robots():MetadataRoute.Robots{return{rules:{userAgent:"*",allow:"/",disallow:["/api/"]},sitemap:`${siteConfig.websiteUrl}/sitemap.xml`,host:siteConfig.websiteUrl}}
+export default function robots():MetadataRoute.Robots{return{rules:{userAgent:"*",allow:"/",disallow:["/api/","/admin/","/internal/"]},sitemap:`${publicOrigin}/sitemap.xml`,host:publicOrigin}}

@@ -14,7 +14,7 @@ export type BlogPost = {
   seoDescription?: string;
   canonicalUrl?: string;
   ctaUrl?: string;
-  content: { heading?: string; level?: 2 | 3; paragraphs?: string[]; bullets?: string[] }[];
+  content: { heading?: string; level?: 2 | 3; paragraphs?: string[]; bullets?: string[]; links?: { href: string; label: string }[] }[];
 };
 
 export const blogPosts: BlogPost[] = [

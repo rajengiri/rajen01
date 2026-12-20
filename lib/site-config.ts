@@ -1,4 +1,4 @@
-const defaultWebsiteUrl = "https://digitalrajen.com";
+const defaultWebsiteUrl = "https://www.digitalrajen.com";
 const websiteUrl = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || defaultWebsiteUrl).replace(/\/+$/, "");
 
 export function isConfiguredValue(value: string) {

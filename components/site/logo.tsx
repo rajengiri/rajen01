@@ -10,16 +10,16 @@ export function BrandImage({ className = "logo-image", priority = false, sizes =
       alt="Digital Rajen Growth logo"
       width={2170}
       height={725}
-      priority={priority}
+      preload={priority}
       sizes={sizes}
     />
   );
 }
 
-export function Logo({ inverted = false }: { inverted?: boolean }) {
+export function Logo({ inverted = false, priority = false }: { inverted?: boolean; priority?: boolean }) {
   return (
     <RouteLink href="/" className={`logo ${inverted ? "logo-inverted" : ""}`} aria-label="Digital Rajen home">
-      <BrandImage priority sizes="(max-width: 560px) 132px, 164px" />
+      <BrandImage priority={priority} sizes="(max-width: 560px) 132px, 164px" />
     </RouteLink>
   );
 }

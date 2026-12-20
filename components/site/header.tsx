@@ -18,7 +18,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="container nav-shell">
-        <Logo />
+        <Logo priority />
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navigation.map((item) => <RouteLink key={item.href} href={item.href} className={pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href)) ? "active" : ""}>{item.label}</RouteLink>)}
         </nav>

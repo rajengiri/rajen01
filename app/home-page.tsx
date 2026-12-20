@@ -9,7 +9,7 @@ import { SectionHeading } from "@/components/site/section-heading";
 import { blogPosts } from "@/lib/blog-data";
 import { services, siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = { title: "Get More Leads, Customers & Sales", description: "Grow your business with proven digital marketing strategies, practical AI tools, and a clear plan built around your goals.", alternates: { canonical: "/" } };
+export const metadata: Metadata = { title: { absolute: "AI Digital Marketing Services in Nepal | Digital Rajen" }, description: "Grow with AI-powered digital marketing, Meta Ads, lead generation and strategy. Digital Rajen helps businesses in Nepal and beyond attract more customers.", alternates: { canonical: "/" } };
 
 const frustrations = ["Not enough leads? You’re struggling to attract potential customers.", "Low sales? Your marketing isn’t turning enough prospects into paying customers.", "Wasting money on ads? You’re spending without seeing clear results.", "Poor online visibility? Your ideal customers aren’t finding your business.", "No clear marketing strategy? You’re unsure what to do next.", "Overwhelmed by AI? You know AI could help, but don’t know where to start."];
 const process = [["Book Your Free Consultation", "Tell me about your business, challenges, and growth goals."], ["Get Your Customized Marketing Plan", "I’ll analyze your business, identify marketing opportunities, and create a practical plan tailored to your needs."], ["Start Taking Action", "Walk away with clear strategies and actionable steps you can begin implementing immediately."]];

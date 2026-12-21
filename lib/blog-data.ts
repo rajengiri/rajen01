@@ -1,4 +1,5 @@
 import { digitalMarketingNepalPost } from "./digital-marketing-nepal";
+import { aiMarketingPlanNepalPost } from "./ai-marketing-plan-nepal";
 
 export type BlogPost = {
   slug: string;
@@ -6,6 +7,7 @@ export type BlogPost = {
   excerpt: string;
   category: string;
   date: string;
+  modifiedDate?: string;
   displayDate: string;
   readingTime: string;
   author?: string;
@@ -14,27 +16,14 @@ export type BlogPost = {
   seoDescription?: string;
   canonicalUrl?: string;
   ctaUrl?: string;
-  content: { heading?: string; level?: 2 | 3; paragraphs?: string[]; bullets?: string[]; links?: { href: string; label: string }[] }[];
+  image?: string;
+  imageAlt?: string;
+  content: { heading?: string; level?: 2 | 3; paragraphs?: string[]; bullets?: string[]; numbered?: string[]; after?: string[]; table?: { headers: string[]; rows: string[][] }; links?: { href: string; label: string }[] }[];
 };
 
 export const blogPosts: BlogPost[] = [
   digitalMarketingNepalPost,
-  {
-    slug: "practical-ai-marketing-plan-small-business",
-    title: "How to Build a Practical AI Marketing Plan for a Small Business",
-    excerpt: "A clear way to choose useful AI opportunities without adding more tools, complexity, or busywork.",
-    category: "AI Marketing",
-    date: "2026-10-15",
-    displayDate: "October 15, 2026",
-    readingTime: "7 min read",
-    featured: true,
-    content: [
-      { paragraphs: ["Demo article — replace or update before launch. AI can help a small business move faster, but only when it supports a clear marketing goal. Start with the customer problem and the business outcome—not the newest tool."] },
-      { heading: "Start with one measurable bottleneck", paragraphs: ["Look at where your marketing currently loses momentum. Perhaps content production is inconsistent, enquiries are not followed up quickly, or your team cannot see which campaigns create qualified opportunities."], bullets: ["Choose one priority linked to leads, customers, or efficiency", "Document the current process before changing it", "Decide what a meaningful improvement would look like"] },
-      { heading: "Choose the smallest useful AI application", paragraphs: ["The best first use case is usually narrow. Use AI to accelerate research, create a first draft, summarize customer feedback, or prepare follow-up suggestions—while keeping human review where judgment and brand voice matter."] },
-      { heading: "Build a repeatable workflow", paragraphs: ["A tool becomes valuable when it fits a process your team can repeat. Define the inputs, review steps, owner, and outcome. Then test the workflow on a small scale before expanding it."] },
-    ],
-  },
+  aiMarketingPlanNepalPost,
   {
     slug: "turn-website-traffic-into-qualified-leads",
     title: "Five Ways to Turn More Website Traffic into Qualified Leads",
